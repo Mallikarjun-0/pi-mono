@@ -109,6 +109,15 @@ export const streamBedrock: StreamFunction<"bedrock-converse-stream", BedrockOpt
 				config.region = "us-east-1";
 			}
 
+			// When a custom endpoint is set via the standard AWS env var, pass it
+			// to the client config so the SDK signs requests against that host
+			// instead of the default service host.  This is required for proxies
+			// like Cloudflare AI Gateway and VPC endpoints.
+			const endpointUrl = process.env.AWS_ENDPOINT_URL_BEDROCK_RUNTIME;
+			if (endpointUrl) {
+				config.endpoint = endpointUrl;
+			}
+
 			// Support proxies that don't need authentication
 			if (process.env.AWS_BEDROCK_SKIP_AUTH === "1") {
 				config.credentials = {
