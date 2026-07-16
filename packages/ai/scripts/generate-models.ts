@@ -606,6 +606,15 @@ function applyThinkingLevelMetadata(model: Model<any>): void {
 	) {
 		mergeThinkingLevelMap(model, { off: "none" });
 	}
+	if (
+		model.id === "gpt-5.4-mini" &&
+		(model.api === "openai-responses" || model.api === "azure-openai-responses")
+	) {
+		mergeThinkingLevelMap(model, { minimal: "low" });
+	}
+	if (model.id === "gpt-5.4-mini" && model.provider === "azure-openai-responses") {
+		mergeThinkingLevelMap(model, { off: "none" });
+	}
 	if (model.provider === "xai" && model.api === "openai-responses" && model.id === XAI_RESPONSES_MODEL_ID) {
 		mergeThinkingLevelMap(model, XAI_RESPONSES_EFFORT_LEVEL_MAP);
 	}

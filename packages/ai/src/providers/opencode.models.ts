@@ -603,7 +603,7 @@ export const OPENCODE_MODELS = {
 		baseUrl: "https://opencode.ai/zen/v1",
 		compat: {"sessionAffinityFormat":"openai-nosession"},
 		reasoning: true,
-		thinkingLevelMap: {"off":null,"xhigh":"xhigh"},
+		thinkingLevelMap: {"off":null,"minimal":"low","xhigh":"xhigh"},
 		input: ["text", "image"],
 		cost: {
 			input: 0.75,

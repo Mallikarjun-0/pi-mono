@@ -526,7 +526,7 @@ export const OPENAI_MODELS = {
 		baseUrl: "https://api.openai.com/v1",
 		compat: {"supportsToolSearch":true},
 		reasoning: true,
-		thinkingLevelMap: {"off":"none","xhigh":"xhigh"},
+		thinkingLevelMap: {"off":"none","minimal":"low","xhigh":"xhigh"},
 		input: ["text", "image"],
 		cost: {
 			input: 0.75,

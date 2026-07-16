@@ -153,6 +153,42 @@ describe("openai-responses provider defaults", () => {
 		});
 	});
 
+	it.each(["openai", "opencode"] as const)("maps minimal reasoning to low for %s GPT-5.4 mini", async (provider) => {
+		const model = getModel(provider, "gpt-5.4-mini");
+		expect(model.thinkingLevelMap).toMatchObject({ minimal: "low" });
+		let capturedPayload: unknown;
+
+		vi.spyOn(globalThis, "fetch").mockResolvedValue(
+			new Response("data: [DONE]\n\n", {
+				status: 200,
+				headers: { "content-type": "text/event-stream" },
+			}),
+		);
+
+		const stream = streamOpenAIResponses(
+			model,
+			{
+				systemPrompt: "sys",
+				messages: [{ role: "user", content: "hi", timestamp: Date.now() }],
+			},
+			{
+				apiKey: "test-key",
+				reasoningEffort: "minimal",
+				onPayload: (payload) => {
+					capturedPayload = payload;
+				},
+			},
+		);
+
+		for await (const event of stream) {
+			if (event.type === "done" || event.type === "error") break;
+		}
+
+		expect(capturedPayload).toMatchObject({
+			reasoning: { effort: "low" },
+		});
+	});
+
 	it.each([
 		"gpt-5.1",
 		"gpt-5.2",

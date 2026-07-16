@@ -523,7 +523,7 @@ export const AZURE_OPENAI_RESPONSES_MODELS = {
 		provider: "azure-openai-responses",
 		baseUrl: "",
 		reasoning: true,
-		thinkingLevelMap: {"off":null,"xhigh":"xhigh"},
+		thinkingLevelMap: {"off":"none","minimal":"low","xhigh":"xhigh"},
 		input: ["text", "image"],
 		cost: {
 			input: 0.75,

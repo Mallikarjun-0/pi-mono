@@ -13,6 +13,7 @@ interface CapturedAzureClientOptions {
 
 interface CapturedAzureResponsesPayload {
 	prompt_cache_key?: string;
+	reasoning?: { effort?: string };
 	store?: boolean;
 }
 
@@ -163,6 +164,24 @@ describe("azure-openai-responses base URL normalization", () => {
 		}).result();
 
 		expect(azureMock.lastParams?.store).toBe(false);
+	});
+
+	it("maps GPT-5.4 mini reasoning levels", async () => {
+		const model = getModel("azure-openai-responses", "gpt-5.4-mini");
+		expect(model.thinkingLevelMap).toMatchObject({ off: "none", minimal: "low" });
+
+		await streamAzureOpenAIResponses(model, context, {
+			apiKey: "test-api-key",
+			azureBaseUrl: "https://my-resource.openai.azure.com",
+			reasoningEffort: "minimal",
+		}).result();
+		expect(azureMock.lastParams?.reasoning?.effort).toBe("low");
+
+		await streamAzureOpenAIResponses(model, context, {
+			apiKey: "test-api-key",
+			azureBaseUrl: "https://my-resource.openai.azure.com",
+		}).result();
+		expect(azureMock.lastParams?.reasoning?.effort).toBe("none");
 	});
 
 	it("builds correct default URL from AZURE_OPENAI_RESOURCE_NAME", async () => {
